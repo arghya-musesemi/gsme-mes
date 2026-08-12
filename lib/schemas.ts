@@ -50,3 +50,28 @@ export const wipSchema = z.object({
   commit_date: z.string().optional(),
 })
 export type WipInput = z.infer<typeof wipSchema>
+
+export const lotTableSchema = z.object({
+  lot_number: z.string().optional(),
+  fab_lot_number: z.string().optional(),
+  product_id: z.string().min(1, "Product is required"),
+  vendor_id: z.string().min(1, "Vendor is required"),
+  current_quantity: z.coerce.number().int().nonnegative().optional(),
+  start_quantity: z.coerce.number().int().nonnegative().optional(),
+  start_date: z.string().optional(),
+  commit_date: z.string().optional(),
+  current_stage: z.string().optional(),
+  is_hold: z.boolean().optional(),
+})
+export type LotTableFormValues = z.input<typeof lotTableSchema>
+export type LotTableInput = z.output<typeof lotTableSchema>
+
+export const vendorProductSchema = z.object({
+  vendor_id: z.string().min(1, "Vendor is required"),
+  product_id: z.string().min(1, "Product is required"),
+  capacity: z.coerce.number().int().nonnegative().optional(),
+  allocation: z.coerce.number().int().nonnegative().optional(),
+  priority: z.coerce.number().int().nonnegative().optional(),
+})
+export type VendorProductFormValues = z.input<typeof vendorProductSchema>
+export type VendorProductInput = z.output<typeof vendorProductSchema>

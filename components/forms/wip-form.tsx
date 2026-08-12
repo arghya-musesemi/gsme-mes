@@ -17,7 +17,7 @@ import {
 import { wipSchema, type WipInput } from "@/lib/schemas"
 import { useSubmitRecord } from "@/lib/use-submit-record"
 import { SubmitAlert } from "@/components/forms/submit-alert"
-import { mockProducts } from "@/lib/mock-data"
+import { mockProducts, productSelectItems } from "@/lib/mock-data"
 
 export function WipForm() {
   const {
@@ -47,7 +47,7 @@ export function WipForm() {
               control={control}
               name="product_id"
               render={({ field }) => (
-                <Select value={field.value ?? ""} onValueChange={field.onChange}>
+                <Select items={productSelectItems} value={field.value ?? ""} onValueChange={field.onChange}>
                   <SelectTrigger id="wip-product" className="w-full">
                     <SelectValue placeholder="Select a product" />
                   </SelectTrigger>
