@@ -9,9 +9,22 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { productSchema, type ProductFormValues, type ProductInput } from "@/lib/schemas"
 import { useSubmitRecord } from "@/lib/use-submit-record"
 import { SubmitAlert } from "@/components/forms/submit-alert"
+import { mockProducts } from "@/lib/mock-data"
+
+const productNameSelectItems = mockProducts.map((p) => ({
+  value: p.product_name,
+  label: p.product_name,
+}))
 
 export function ProductForm() {
   const {
@@ -20,7 +33,10 @@ export function ProductForm() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ProductFormValues, unknown, ProductInput>({ resolver: zodResolver(productSchema) })
+  } = useForm<ProductFormValues, unknown, ProductInput>({
+    resolver: zodResolver(productSchema),
+    defaultValues: { product_name: "" },
+  })
   const { status, submitting, submit } = useSubmitRecord("/api/product")
 
   const onSubmit = (values: ProductInput) => submit(values, () => reset())
@@ -34,7 +50,28 @@ export function ProductForm() {
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <Label htmlFor="product-name">Product Name</Label>
-            <Input id="product-name" {...register("product_name")} />
+            <Controller
+              control={control}
+              name="product_name"
+              render={({ field }) => (
+                <Select
+                  items={productNameSelectItems}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
+                  <SelectTrigger id="product-name" className="w-full">
+                    <SelectValue placeholder="Select an existing product" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {mockProducts.map((p) => (
+                      <SelectItem key={p.id} value={p.product_name}>
+                        {p.product_name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
             {errors.product_name && (
               <p className="text-sm text-destructive">{errors.product_name.message}</p>
             )}

@@ -31,25 +31,11 @@ export const productSchema = z.object({
 export type ProductFormValues = z.input<typeof productSchema>
 export type ProductInput = z.output<typeof productSchema>
 
-export const supplySchema = z.object({
-  product_id: z.string().min(1, "Product is required"),
-  quantity: z.coerce.number().int().positive("Must be a positive integer"),
-})
-export type SupplyFormValues = z.input<typeof supplySchema>
-export type SupplyInput = z.output<typeof supplySchema>
-
 export const vendorSchema = z.object({
   name: z.string().min(1, "Vendor name is required"),
   address: z.string().optional(),
 })
 export type VendorInput = z.infer<typeof vendorSchema>
-
-export const wipSchema = z.object({
-  product_id: z.string().min(1, "Product is required"),
-  start_date: z.string().min(1, "Start date is required"),
-  commit_date: z.string().optional(),
-})
-export type WipInput = z.infer<typeof wipSchema>
 
 export const lotTableSchema = z.object({
   lot_number: z.string().optional(),
