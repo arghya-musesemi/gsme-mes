@@ -12,7 +12,14 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
+# agent tooling (local state, not project config)
+/.serena/
+/docs/
 # next.js
 /.next/
 /out/
