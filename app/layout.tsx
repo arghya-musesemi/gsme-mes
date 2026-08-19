@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MES Data Entry",
-  description: "Data entry frontend for Demand, Product, Supply, Vendor, and WIP records",
+  title: "Phoenix MES",
+  description: "Manufacturing execution and planning system for Phoenix — demand, WIP, vendor capacity, and build plans",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
